@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Event Modal</title>
+  <style>
+    .event-card {
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin: 10px;
+      border-radius: 10px;
+      background: #f9f9f9;
+      cursor: pointer;
+      width: 250px;
+    }
+
+    /* Modal Background */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Modal Box */
+    .modal-box {
+      background: #fff;
+      padding: 20px;
+      width: 300px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .close-btn {
+      margin-top: 15px;
+      padding: 10px;
+      width: 100%;
+      background: blue;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Upcoming Events</h1>
+
+  <!-- Event Cards -->
+  <div class="event-card" onclick="openModal('Tech Fest','Annual university tech celebration.','2025-12-10')">
+    <h3>Tech Fest</h3>
+    <p>2025-12-10</p>
+  </div>
+
+  <div class="event-card" onclick="openModal('Cultural Day','Showcase of arts, music and creativity.','2025-12-15')">
+    <h3>Cultural Day</h3>
+    <p>2025-12-15</p>
+  </div>
+
+  <div class="event-card" onclick="openModal('Sports Meet','Inter-department sports competitions.','2025-12-20')">
+    <h3>Sports Meet</h3>
+    <p>2025-12-20</p>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal-bg">
+    <div class="modal-box">
+      <h2 id="modal-title"></h2>
+      <p id="modal-desc"></p>
+      <p id="modal-date" style="color:gray"></p>
+
+      <button class="close-btn" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    function openModal(title, desc, date) {
+      document.getElementById("modal-title").innerText = title;
+      document.getElementById("modal-desc").innerText = desc;
+      document.getElementById("modal-date").innerText = "Date: " + date;
+
+      document.getElementById("modal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("modal").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
